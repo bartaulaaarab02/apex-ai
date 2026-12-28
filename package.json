@@ -1,0 +1,71 @@
+{
+  "name": "apex-ai",
+  "version": "0.1.0",
+  "private": true,
+  "author": "bartaulaaarab02",
+  "description": "A cross-platform desktop AI assistant",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "predev": "node scripts/copy-voice-assets.cjs",
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && node electron/start-dev.cjs\"",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/copy-voice-assets.cjs",
+    "build": "npm run typecheck && vite build",
+    "package": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@lichess-org/vosk-browser": "0.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tar": "8.2.3",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "concurrently": "10.1.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wait-on": "9.5.1"
+  },
+  "overrides": {
+    "@lichess-org/vosk-browser": {
+      "uuid": "11.1.1"
+    },
+    "minimatch": "11.0.28",
+    "semver": "7.8.6",
+    "tar": "8.2.3"
+  },
+  "build": {
+    "appId": "com.apexai.desktop",
+    "productName": "Apex AI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Apex listens locally for the Hey Apex wake phrase. Voice audio is never sent to your AI provider."
+      },
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}

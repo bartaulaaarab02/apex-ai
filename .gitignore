@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+/public/vosk.worker.js
+/public/vosk.wasm
+*.log
+.DS_Store
